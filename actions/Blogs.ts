@@ -25,9 +25,11 @@ export const postBlogs = async (formdata: BlogType, content: string, file: File)
 
     const parsed = JSON.parse(formdata.category);
     const title = parsed.name;
-    const categoryId = parsed._id;
+    const categoryId = parsed.id;
+
 
     try {
+
         await db.insert(blogs).values({
             title: formdata.title,
             content: content,
