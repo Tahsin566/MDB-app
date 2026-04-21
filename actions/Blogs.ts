@@ -13,6 +13,7 @@ import { generateObject, generateText, } from "ai";
 type BlogType = {
     title: string;
     category: string;
+    categoryId: string;
 }
 
 const googleGenerativeAI = createGoogleGenerativeAI({ apiKey: process.env.NEXT_PUBLIC_GOOGLE_GENERATIVE_AI_API_KEY });
@@ -22,11 +23,16 @@ export const postBlogs = async (formdata: BlogType, content: string, file: File)
 
     const { userId } = await auth();
 
+    const parsed = JSON.parse(formdata.category);
+
+    const { title,categoryId } = parsed
+
     try {
         await db.insert(blogs).values({
             title: formdata.title,
             content: content,
-            category: formdata.category,
+            categoryId,
+            category: title,
             authorId: userId as string,
             image: await uploadBlogImage(file) as string
         })
@@ -212,4 +218,13 @@ export const getRelatedBlogsByCategory = async (category: string, id: string) =>
     }
 }
 
+export const getCategories = async () => {
+
+    try {
+        const data = await db.query.categories.findMany()
+        return data
+    } catch (error) {
+        console.log(error)
+    }
+}
 

@@ -1,12 +1,11 @@
 "use client"
 
-import { contentCheckAI, postBlogs, uploadBlogImage } from '@/actions/Blogs'
+import { contentCheckAI, getCategories, postBlogs, uploadBlogImage } from '@/actions/Blogs'
 import FileUploadCustom from '@/components/Fileupload'
 import Framer from '@/components/Framer'
 import MarkdownEditor from '@/components/MarkdownEditor'
-import { categories } from '@/data'
 import { FileUpIcon } from 'lucide-react'
-import React, { FormEvent } from 'react'
+import React, { FormEvent, useEffect } from 'react'
 import ReactMarkdown from 'react-markdown'
 import Markdown from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight';
@@ -20,11 +19,13 @@ const page = () => {
   const [content, setContent] = React.useState('')
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [isAiChecking, setIsAiChecking] = React.useState(false)
+  const [categories, setCategories] = React.useState([])
   const [response, setResponse] = React.useState({ feedback: { improvements: '', quality: '', reason: '' }, score: 0 })
 
   const [formData, setFormData] = React.useState({
     title: "",
-    category: ""
+    category: "",
+    categoryId: ""
   })
 
   const simulateFetch = async (value: string) => {
@@ -79,6 +80,20 @@ const page = () => {
     }
   }
 
+  useEffect(()=>{
+    const getcategories = async () => {
+      
+      const data = await getCategories()
+      setCategories(data)
+    
+
+    }
+
+    getcategories()
+  },[])
+
+
+
   return (
     <Framer>
 
@@ -95,7 +110,7 @@ const page = () => {
           <select name='category' onChange={(e) => setFormData({ ...formData, category: e.target.value })} className='block bg-slate-950 bg-linear-to-b from-transparent to-cyan-900/5 border text-white rounded-xl p-3 border-[rgba(255,255,255,0.2)] outline-none'>
             <option value="">Select Category</option>
             {
-              categories.map((item, index) => (<option className='text-white bg-black' key={index} value={item.name}>{item.name}</option>))
+              categories.map((item, index) => (<option className='text-white bg-black' key={index} value={JSON.stringify(item)}>{item.name}</option>))
             }
           </select>
 
