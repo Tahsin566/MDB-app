@@ -2,13 +2,13 @@
 import ArticleCard from "@/components/ArticleCard";
 import Image from "next/image";
 import Link from "next/link";
-import { categories, intro } from "@/data";
+import { intro } from "@/data";
 import Framer from "@/components/Framer";
 import { db } from "@/db/drizzle";
 import { blogs } from "@/db/schema";
 import { getCurrentUser } from "@/actions/Auth";
 import { auth } from "@clerk/nextjs/server";
-import { getBlogs, getFeaturedBlogs } from "@/actions/Blogs";
+import { getBlogs, getCategories, getFeaturedBlogs } from "@/actions/Blogs";
 import Separator from "@/components/Separator";
 
 
@@ -18,6 +18,7 @@ export default async function Home() {
 
   const articles = await getBlogs() || []
   const featuredArticles = await getFeaturedBlogs()
+  const categories  = await getCategories() as unknown as {id: string, name: string,catImage: string, slug: string}[]
 
 
 
@@ -51,8 +52,8 @@ export default async function Home() {
         <div className="flex flex-wrap gap-4">
           {categories.map((category) => (
             <div key={category.id} className="cursor-pointer mx-auto bg-slate-800 text-white p-3 w-38 md:w-40 lg:w-40  rounded-md text-center flex items-center gap-3">
-              <Image src={category.image} alt={category.name} width={100} height={100} className="w-5 h-5 object-cover rounded-full" />
-              <Link href={`/articles/category/${category.name.toLowerCase()}`} className="cursor-pointer text-center">{category.name}</Link>
+              <Image src={category.catImage as string} alt={category.name as string} width={100} height={100} className="w-5 h-5 object-cover rounded-full" />
+              <Link href={`/articles/category/${category.name.toString().toLowerCase()}`} className="cursor-pointer text-center">{category.name}</Link>
             </div>
           ))}
         </div>

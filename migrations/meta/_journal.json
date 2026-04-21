@@ -15,6 +15,13 @@
       "when": 1776702377223,
       "tag": "0001_graceful_magus",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1776772010064,
+      "tag": "0002_kind_franklin_richards",
+      "breakpoints": true
     }
   ]
 }

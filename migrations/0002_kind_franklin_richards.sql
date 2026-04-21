@@ -1,0 +1,1 @@
+ALTER TABLE "categories" ADD COLUMN "catImage" varchar DEFAULT '' NOT NULL;

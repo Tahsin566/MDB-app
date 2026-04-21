@@ -16,6 +16,7 @@ export const categories = pgTable("categories", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
   name: varchar("name").notNull().unique(), // e.g., "Technology", "Health"
   slug: varchar("slug").notNull().unique(), // e.g., "technology"
+  catImage: varchar("catImage").notNull().default(""),
 });
 
 export const blogs = pgTable("blogs", {

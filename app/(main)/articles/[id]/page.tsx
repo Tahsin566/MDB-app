@@ -11,7 +11,7 @@ const page = async ( {params}: {params: {id: string}}) => {
   const {id} = await params
   const article = await getSingleBlog(id)
 
-  const relatedArticles = await getRelatedBlogsByCategory(article?.categoryId as string,article?.id as string)
+  const relatedArticles = await getRelatedBlogsByCategory(article?.category as string,article?.id as string)
 
   
 
